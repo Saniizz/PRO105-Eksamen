@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="RobotTyper.css" />
+    <title>Robot typer</title>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Her har jeg laget inputs  slik at man kan velge mellom hva slags type robot man vil lese om. Jeg fikk litt hjelp av AI på dette -->
+      <input type="radio" name="robotType" id="opt1" />
+      <input type="radio" name="robotType" id="opt2" />
+      <input type="radio" name="robotType" id="opt3" />
+      <input type="radio" name="robotType" id="backTrack" />
+
+      <header class="top">
+        <h1 class="header">Velg en type robot du vil lese om</h1>
+        <div class="list">
+          <!-- Har har jeg lagt labels som peker til inputsa -->
+          <label for="opt1" class="robots"> Humanoid</label>
+          <label for="opt2" class="robots"> Industriell</label>
+          <label for="opt3" class="robots"> AMR</label>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="glowContainer">
+          <h2 class="message">SYSTEM ONLINE</h2>
+        </div>
+        <div>
+          <a href="homepage.html" class="homeScreen-btn">← Back To Home</a>
+        </div>
+        <!-- Her ligger det informasjon og bilder om de ulike robot-typene -->
+        <div id="robot1" class="info">
+          <h2>Humanoide roboter</h2>
+          <p>
+            En humanoid robot er en robot som er formet som et menneske, med
+            hode, kropp, armer og bein. Den er laget for å bevege seg og
+            samhandle på en måte som ligner mennesker, og mange kan gå, snakke,
+            gripe ting og reagere på omgivelsene. Slike roboter brukes i
+            forskning, helsevesen og undervisning, og kan utføre oppgaver som er
+            farlige, kjedelige eller vanskelige for mennesker. Moderne
+            humanoider bruker sensorer, kameraer og kunstig intelligens for å
+            forstå verden rundt seg, og målet er ofte at de skal kunne samhandle
+            naturlig med mennesker i vanlige miljøer.
+          </p>
+          <!-- Tilbake knapp -->
+          <label for="backTrack" class="backBtn"> Tilbake </label>
+          <!-- Her ligger det som gjør at man kan velge mellom bilder å se. Jeg fikk hjelp av en YouTube video på dette. 
+                Her er linken: https://www.youtube.com/watch?v=McPdzhLRzCg -->
+          <div class="slider-wrapper">
+            <div class="slider">
+              <!-- Bildene er AI genererte -->
+              <img
+                id="slide-1"
+                src="RTpictures/humanoid1.jpg"
+                alt="Humanoid robot nummer 1"
+              />
+              <img
+                id="slide-2"
+                src="RTpictures/humanoid2.jpg"
+                alt="Humanoid robot nummer 2"
+              />
+              <img
+                id="slide-3"
+                src="RTpictures/humanoid3.jpg"
+                alt="Humanoid robot nummer 3"
+              />
+              <div class="slider-nav">
+                <!-- Pekere til bildene -->
+                <a href="#slide-1"></a>
+                <a href="#slide-2"></a>
+                <a href="#slide-3"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="robot2" class="info">
+          <h2>Industrielle roboter</h2>
+          <p>
+            Industrielle roboter er automatiserte maskiner som brukes i
+            produksjon og industri for å utføre presise, repeterende og ofte
+            tunge arbeidsoppgaver. De finnes i mange former, som robotarmer,
+            mobile roboter og kollaborative roboter (kobotter), og brukes blant
+            annet til sveising, montering, maling, pakking og
+            materialhåndtering. Slike roboter øker effektiviteten, kvaliteten og
+            sikkerheten i produksjonsprosesser ved å redusere menneskelige feil
+            og ta over farlige eller krevende oppgaver. De er ofte programmert
+            til å jobbe svært nøyaktig og kan operere kontinuerlig uten pauser,
+            noe som gjør dem viktige i moderne automatiserte fabrikker.
+          </p>
+          <!-- Tilbake knapp -->
+          <label for="backTrack" class="backBtn"> Tilbake </label>
+          <!-- Her ligger det som gjør at man kan velge mellom bilder å se. -->
+          <div class="slider-wrapper">
+            <div class="slider">
+              <!-- Bildene er AI genererte -->
+              <img
+                id="slide-4"
+                src="RTpictures/industrialRobot1.jpg"
+                alt="Industriell robot nummer 1"
+              />
+              <img
+                id="slide-5"
+                src="RTpictures/industrialRobot2.jpg"
+                alt="Industriell robot nummer 2"
+              />
+              <img
+                id="slide-6"
+                src="RTpictures/industrialRobot3.jpg"
+                alt="Industriell robot nummer 3"
+              />
+              <div class="slider-nav">
+                <!-- Pekere til bildene -->
+                <a href="#slide-4"></a>
+                <a href="#slide-5"></a>
+                <a href="#slide-6"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="robot3" class="info">
+          <h2>Autonome mobile roboter</h2>
+          <p>
+            Autonome mobile roboter (AMR) er selvstyrte roboter som kan navigere
+            og bevege seg fritt i et miljø uten direkte menneskelig kontroll. De
+            bruker sensorer, kameraer, lidar og avanserte algoritmer for å
+            kartlegge omgivelsene, unngå hindringer og finne optimale ruter.
+            AMR-er brukes ofte i lager og logistikk til å frakte varer, i
+            sykehus til transport av utstyr og medisiner, og i industri der de
+            kan tilpasse seg endringer i arbeidsmiljøet. I motsetning til eldre,
+            faste transportsystemer som AGV-er, kan AMR-er dynamisk reagere på
+            mennesker, objekter og situasjoner rundt seg, noe som gjør dem mer
+            fleksible, intelligente og effektive i moderne automatiserte
+            systemer.
+          </p>
+          <!-- Tilbake knapp -->
+          <label for="backTrack" class="backBtn"> Tilbake </label>
+          <!-- Her ligger det som gjør at man kan velge mellom bilder å se. -->
+          <div class="slider-wrapper">
+            <div class="slider">
+              <!-- Bildene er AI genererte -->
+              <img 
+              id="slide-7" 
+              src="RTpictures/AMR1.jpg"
+              alt="AMR nummer 1" 
+              />
+              <img 
+              id="slide-8" 
+              src="RTpictures/AMR2.jpg"
+              alt="AMR nummer 2" 
+              />
+              <img 
+              id="slide-9" 
+              src="RTpictures/AMR3.jpg"
+              alt="AMR nummer 3" 
+              />
+              <div class="slider-nav">
+                <!-- Pekere til bildene -->
+                <a href="#slide-7"></a>
+                <a href="#slide-8"></a>
+                <a href="#slide-9"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

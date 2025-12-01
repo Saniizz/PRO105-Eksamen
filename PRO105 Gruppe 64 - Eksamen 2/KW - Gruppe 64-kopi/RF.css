@@ -1,0 +1,237 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Ramme rundt hele siden */
+.ramme {
+  position: relative;
+  height: 100vh;
+  color: white;
+  font-family: system-ui;
+}
+
+/* Bakgrunnsbildet som ligger bak alt innhold */
+.bakgrunn {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* Tilbakeknapp øverst til venstre */
+.hjem-knapp {
+  position: absolute;
+  top: 24px;
+  left: 16px;
+  color: white;
+  font-size: 18px;
+  z-index: 6;
+}
+
+/* Midtsirkelen er hovedområdet hvor innholdet vises */
+.midtsirkel {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 720px;
+  height: 720px;
+  border-radius: 58%;
+  border: 13px solid rgb(114, 192, 192);
+  background-color: rgba(54, 89, 92, 0.9);
+  box-shadow: 0 0 24px white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 22px;
+  z-index: 10;
+  overflow: hidden;
+}
+
+/* Container for X-knappen nederst i midtsirkelen */
+.lukke-knapp {
+  position: absolute;
+  top: 88%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+
+/* Selve X-knappen */
+.lukke-lenke {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 3px solid rgb(114, 192, 192);
+  color: white;
+  text-decoration: none;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+/* Hover-effekt for X-knappen som gir den liv */
+.lukke-lenke:hover,
+.lukke-lenke:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 0 26px rgba(0, 234, 255, 0.9);
+  color: rgba(47, 180, 192, 0.9);
+}
+
+/* Innholdsområder for hvert tema (helse, hjem, skole osv.) */
+.innhold {
+  position: absolute;
+  inset: 0;
+  display: none;
+  padding: 48px 48px 64px;
+  overflow: visible;
+}
+
+/* Her fikk jeg hjelp av AI til å bruke :target på en ryddig måte */
+.innhold:target {
+  display: block;
+}
+
+/* Skjuler forsiden når et innholdsområde er aktivt, også hjelp av AI */
+.innhold:target ~ .forside {
+  display: none;
+}
+
+.innhold p {
+  text-align: center;
+  font-weight: 500;
+  margin: 0 0 14px 0;
+}
+
+/* Midtstilt liste, men venstrestilt tekst for bedre lesbarhet */
+.innhold ul {
+  margin: 8px auto 14px auto;
+  padding-left: 1.4rem;
+  display: inline-block;
+  text-align: left;
+  font-weight: 500;
+}
+
+.innhold li {
+  margin: 4px 0;
+}
+
+/* Bilder inne i innholdsområdene */
+.container-bilde {
+  display: block;
+  width: 60%;
+  height: auto;
+  margin: 8px auto 12px auto;
+  border: 3px solid white;
+  box-shadow: 0 0 16px rgba(0, 234, 255, 0.5);
+}
+
+/* Forsiden som vises før brukeren har valgt et tema */
+.forside {
+  position: absolute;
+  inset: 0;
+}
+
+/* Flytter tekstene på forsiden ned i midten av sirkelen */
+.forside h2,
+.forside p {
+  position: relative;
+  z-index: 2;
+  top: 30%;
+}
+
+/* Bildet som ligger bak teksten på forsiden */
+.verden {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Laget som holder sirklene rundt midtsirkelen */
+.sirkler {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+/* Sirklene som fungerer som menyknapper for hvert tema */
+.sirkel {
+  position: absolute;
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  border: 10px solid rgb(114, 192, 192);
+  background-color: rgba(42, 111, 117, 0.9);
+  color: white;
+  font-weight: 900;
+  font-size: 18px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, color 03s ease;
+}
+
+/* Gir sirklene liv når bruker har interaksjon med dem */
+.sirkel:hover,
+.sirkel:focus {
+  transform: translateY(-10px);
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.9);
+  color: rgba(47, 180, 192, 0.9);
+}
+
+/* Posisjonering av sirklene på venstre side */
+.sirkel.helse { 
+  left: 15%; 
+  top: 5%; 
+}
+
+.sirkel.hjem { 
+  left: 10%; 
+  top: 37%; 
+}
+
+.sirkel.skole { 
+  left: 15%;
+  top: 70%; 
+  }
+
+/* Posisjonering av sirklene på høyre side */
+.sirkel.sikkerhet { 
+  right: 15%; 
+  top: 5%; 
+}
+
+.sirkel.industri { 
+  right: 10%; 
+  top: 37%; 
+}
+
+.sirkel.transport { 
+  right: 15%; 
+  top: 70%; 
+}
+
+
+/*
+  Jeg brukte AI som hjelp for å finne en god løsning for X-lukkefunksjonen, bruken av :target og strukturering av innholdsområdene. 
+  Oppsett av layout, posisjonering, responsiv tilpasning, fargebruk, visuelle effekter og generell finpussing har jeg gjort selv.
+  AI har kun vært brukt som et støtteverktøy for kvalitetssikring underveis, mens alle valg, justeringer
+  og tekniske tilpasninger i filen er mine egne.
+*/

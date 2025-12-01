@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robotenes Utvikling - Tidslinje</title>
+    <link rel="stylesheet" href="Tidslinje.css">
+</head>
+<body>
+
+    <!-- Radio buttons for å kontrollere tilstand -->
+    <input type="radio" name="timeline" id="year-1920">
+    <input type="radio" name="timeline" id="year-1954">
+    <input type="radio" name="timeline" id="year-1961">
+    <input type="radio" name="timeline" id="year-1997">
+    <input type="radio" name="timeline" id="year-2000">
+    <input type="radio" name="timeline" id="year-2025">
+
+    <div class="bg-1920"></div>
+    <div class="bg-1954"></div>
+    <div class="bg-1961"></div>
+    <div class="bg-1997"></div>
+    <div class="bg-2000"></div>
+    <div class="bg-2025"></div>
+
+    <div class="page-wrapper">
+    <!-- Tilbake knapp -->
+    <a href="homepage.html" class="back-button">← Back To Home</a>
+    
+    <!-- Header -->
+    <header>
+        <h1>Robotenes Utvikling</h1>
+    </header>
+
+    <!-- Tidslinje -->
+    <main>
+        <div class="timeline-container">
+            <div class="timeline">
+                
+                <article class="timeline-item"> <!--Bruker article fordi det passer best, kunen også brukt div eller section f.eks-->
+                    <label for="year-1920">
+                        <time class="year">1920</time>
+                    </label>
+                    <div class="content">
+                        <h3>Ordet "Robot" blir til</h3> <!--Bildet er fra: https://www.expats.cz/czech-news/article/on-this-day-in-1919-karel-capek-s-rur-gets-its-first-public-reading-->
+                        <p>Karel Čapek brukte ordet "robot" for første gang i skuespillet R.U.R. Ordet kommer fra tsjekkisk "robota" som betyr tvangsarbeid.</p>
+                    </div>
+                </article>
+
+                <article class="timeline-item">
+                    <label for="year-1954">
+                        <time class="year">1954</time>
+                    </label>
+                    <div class="content">
+                        <h3>Den Første Programmbare Roboten</h3> <!--Bildet er fra: https://spectrum.ieee.org/unimation-robot-->
+                        <p>George Devol oppfant Unimate, den første digitale og programmerbare roboten. Dette la grunnlaget for moderne robotikk.</p>
+                    </div>
+                </article>
+
+                <article class="timeline-item">
+                    <label for="year-1961">
+                        <time class="year">1961</time>
+                    </label>
+                    <div class="content">
+                        <h3>Roboter i Fabrikker</h3> <!--Bildet er fra: https://vocal.media/journal/the-unimate-first-digitally-operated-and-a-programmable-robot-->
+                        <p>Den første Unimate-roboten ble installert hos bilprodusenten General Motors. Dette var starten på industriroboter som vi kjenner de i dag.</p>
+                    </div>
+                </article>
+
+                <article class="timeline-item">
+                    <label for="year-1997">
+                        <time class="year">1997</time>
+                    </label>
+                    <div class="content">
+                        <h3>Roboter på Mars</h3> <!--Bildet er fra: https://en.wikipedia.org/wiki/Sojourner_%28rover%29 -->
+                        <p>NASA sendte Sojourner-roveren til Mars. Dette var den første roboten som utforsket en annen planet. Året før i 1996 kom den første kommersielle robotstøvsugeren til markedet!</p>
+                    </div>
+                </article>
+
+                <article class="timeline-item">
+                    <label for="year-2000">
+                        <time class="year">2000</time>
+                    </label>
+                    <div class="content">
+                        <h3>ASIMO - Den Avanserte Humanoide</h3> <!--Bildet er fra https://www.forbes.com/sites/peterlyon/2022/03/28/hondas-globetrotting-pint-sized-robot-asimo-to-retire/-->
+                        <p>Asimo kort for «Advanced Step in Innovative Mobility» Den kan løpe, hoppe gå opp trapper og mye mer!</p>
+                    </div>
+                </article>
+
+                <article class="timeline-item">
+                    <label for="year-2025">
+                        <time class="year">2025</time>
+                    </label>
+                    <div class="content">
+                        <h3>Dagens Roboter</h3> <!--Bildet er fra: https://e24.no/naeringsliv/i/93jQal/lanserer-norsk-robot-dette-blir-prisen-->
+                        <p>Idag har vi roboter som i teorien kan gjøre husarbeidet ditt!</p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+    </div>
+
+</body>
+</html>

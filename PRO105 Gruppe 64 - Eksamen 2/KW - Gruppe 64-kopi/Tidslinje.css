@@ -1,0 +1,226 @@
+/* Grunnleggende styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Wrapper som holder alt innhold */
+.page-wrapper {
+    min-height: 100vh; /* 100vh = 100% av skjermhøyden */
+    padding: 20px;
+    position: relative;
+    z-index: 1; /* Ligger over bakrunnsbildene */
+}
+
+/* Tilbake knapp */
+.back-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #4a90e2;
+    color: white;
+    text-decoration: none; /* fjerner understreken som lenker vanligvis har */
+    border-radius: 5px; /* avrundede hjørner */
+    font-size: 16px;
+    margin-bottom: 20px;
+    transition: background-color 0.3s ease; /* Knappen forandrer farge med hover. Se de to linjene under. */
+}
+
+.back-button:hover {
+    background-color: #2e6bb8;
+}
+
+/* Bakgrunnsbilder som fixed divs - disse ligger bak alt */
+.bg-1920, .bg-1954, .bg-1961, .bg-1997, .bg-2000, .bg-2025 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%; /* Dekker hele bredden */
+    height: 100%; /* Dekker hele bredden */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0; /* starter usynlig */
+    z-index: 0; /* ligger helt bak */
+    transition: opacity 0.5s ease; /* fade inn effekt */
+}
+
+/* hvert bilde har sin egen fil */
+.bg-1920 { background-image: url('Tpictures/1920.jpg'); }
+.bg-1954 { background-image: url('Tpictures/1954.jpg'); }
+.bg-1961 { background-image: url('Tpictures/1961.jpg'); }
+.bg-1997 { background-image: url('Tpictures/1997.jpg'); }
+.bg-2000 { background-image: url('Tpictures/2000.jpg'); }
+.bg-2025 { background-image: url('Tpictures/2025.jpg'); }
+
+/* Vis bakgrunn når radio button er checked, dette gjør at når en annen knapp blir trykket blir den første knappen un-clicked.
+Radio buttons ble foreslått av KI. */
+#year-1920:checked ~ .bg-1920,
+#year-1954:checked ~ .bg-1954,
+#year-1961:checked ~ .bg-1961,
+#year-1997:checked ~ .bg-1997,
+#year-2000:checked ~ .bg-2000,
+#year-2025:checked ~ .bg-2025 {
+    opacity: 1; /* blir synlig */
+}
+
+/* Standard bakgrunn når ingen er valgt */
+body {
+    background-color: #f0f0f0;
+}
+
+/* Skjul radio buttons - de skal ikke synes */
+input[type="radio"] {
+    display: none;
+}
+
+/* Header styling */
+header {
+    text-align: center;
+    margin-bottom: 50px;
+    z-index: 2; /* ligger foran bakgrunnsbildene */
+}
+
+h1 {
+    color: #333;
+    font-size: 40px;
+    text-shadow: 
+        -2px -2px 0 white,
+         2px -2px 0 white,
+        -2px  2px 0 white,
+         2px  2px 0 white; /* Hjelp av KI. Outline effekt, dette var enkleste måten jeg fant. Ikke perfekt men veldig enkelt! */
+}
+
+/* Container rundt hele tidslinjen */
+.timeline-container {
+    padding: 50px 30px; /* linja har padding så den ikke går helt til kanten av skjermen */
+    position: relative;
+    z-index: 2; /* ligger foran bakgrunnsbildene */
+}
+
+/* Selve tidslinjen med alle punktene */
+.timeline {
+    display: flex;
+    justify-content: space-around; /* fordeler punktene jevnt */
+    position: relative;
+    padding: 50px 0;
+}
+
+/* Den horisontale linjen gjennom tidslinjen */
+.timeline::before {
+    content: ''; /* kun for å lage et element */
+    position: absolute;
+    top: 50%; 
+    left: 0; /* denne og den under gjør at den strekker seg hele bredden av containeren */
+    right: 0;
+    height: 3px;
+    background-color: #4a90e2;
+}
+
+/* Hvert enkelt tidslinje punkt */
+.timeline-item {
+    position: relative;
+    text-align: center;
+    flex: 1; /* Alle punkter får lik plass */
+}
+
+/* Label gjør at vi kan klikke */
+.timeline-item label {
+    cursor: help; /* Her har vi noen valg og jeg valgte help, det er et spørsmålstegn som jeg syns passet bra */
+}
+
+/* Prikken på linjen */
+.timeline-item label::before {
+    content: '';
+    position: absolute;
+    top: 50%; /* sentrering */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 18px;
+    height: 18px;
+    background-color: #4a90e2;
+    border: 3px solid white;
+    border-radius: 50%;
+    z-index: 2; /* ligger foran bildene */
+    transition: background-color 0.3s, transform 0.3s; /* animasjon */
+}
+
+/* Hover effekt på prikken */
+.timeline-item label:hover::before {
+    background-color: #2e6bb8;
+    transform: translate(-50%, -50%) scale(1.2); /* blir litt større (20% større) */
+}
+
+/* Årstall over linjen */
+.year {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%); /* sentrerer årstallet */
+    font-weight: bold;
+    color: #4a90e2;
+    font-size: 18px;
+    pointer-events: none; /* kan ikke klikke på årstallet */
+}
+
+/* Innholdsboks som kommer opp når du klikker */
+.content {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%); /* sentrerer boksen */
+    width: 220px;
+    background-color: #f9f9f9;
+    border: 2px solid #4a90e2;
+    border-radius: 8px; /* avrundede hjørner */
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15); /* skygge for dybde */
+    display: none; /* starter skjult */
+    z-index: 10; /* ligger over alt annet, er vel ikke nødvending med 10 i index, men skader jo ikke*/
+}
+
+/* Vis innhold når radio button er checked */
+#year-1920:checked ~ .page-wrapper .timeline-item:nth-child(1) .content,
+#year-1954:checked ~ .page-wrapper .timeline-item:nth-child(2) .content,
+#year-1961:checked ~ .page-wrapper .timeline-item:nth-child(3) .content,
+#year-1997:checked ~ .page-wrapper .timeline-item:nth-child(4) .content,
+#year-2000:checked ~ .page-wrapper .timeline-item:nth-child(5) .content,
+#year-2025:checked ~ .page-wrapper .timeline-item:nth-child(6) .content {
+    display: block;
+    animation: fadeIn 0.3s ease forwards; /* fade inn animasjon */
+}
+
+/* Endre prikk farge når aktiv */
+#year-1920:checked ~ .page-wrapper .timeline-item:nth-child(1) label::before,
+#year-1954:checked ~ .page-wrapper .timeline-item:nth-child(2) label::before,
+#year-1961:checked ~ .page-wrapper .timeline-item:nth-child(3) label::before,
+#year-1997:checked ~ .page-wrapper .timeline-item:nth-child(4) label::before,
+#year-2000:checked ~ .page-wrapper .timeline-item:nth-child(5) label::before,
+#year-2025:checked ~ .page-wrapper .timeline-item:nth-child(6) label::before {
+    background-color: #ff6b6b; /* rød når aktiv */
+}
+
+/* Fade inn animasjon for tekstboksene */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-10px); /* starter litt over */
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0); /* slutter på plass */
+    }
+}
+
+/* Styling av tekst i boksene */
+.content h3 {
+    color: #333;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.content p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}

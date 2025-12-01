@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skole der man lærer mer om roboter.</title>
+  <!--Her er linken som kobler til css filen-->
+  <link rel="stylesheet" href="RS.css">
+</head>
+<body>
+<main class="container">
+  <!--knappen til hjemmesiden-->
+  <a href="homepage.html" class="home-button"><strong>Back to home</strong></a>
+  <!--tavlen-->
+  <div class="chalkboard">
+    <!--emne og dag-->
+    <div class="topic"><h2>Emne: Robot</h2> <h3>Dag: Fredag</h3></div>
+    <!--innhold inni i tavlen-->
+    <span class="rotate-span">Roboter er maskiner som kan styres til å gjøre forskjellige oppgaver ved hjelp av koder.💻🤖</span>
+    <!-- fikk dette bilde fra denne nettsiden Kristiania og kilde: https://www.kristiania.no/contentassets/4f49bcebd48d44ca83b39028261ee6e1/roboter-som-jobber.jpg?width=2272&rxy=0.5,0.5 -->
+    <span class="rotate-span"><img src="RSpictures/roboter-som-jobber.jpg" alt="roboter som jobber" id="bilde1T"></span>
+    <span class="rotate-span">De brukes mange steder, for eksempel i <br> fabrikker🏭, sykehus🏥 og hjemme🏡, for å gjøre jobber lettere</span>
+    <!-- fikk dette bilde fra denne nettsiden Prisjakt og kilde: https://cdn.sanity.io/images/ksefzqfs/production/32e79341362f4c19ed3da00b446d1513c036dfb6-3936x2624.jpg?rect=0,131,3936,2362&w=900&h=540&q=75&auto=format&dpr=2 -->
+    <span class="rotate-span"> <img src="RSpictures/stovsuger.jpg" alt="støvsuger" id="bilde2T"></span>
+    <span class="rotate-span">Å bruke roboter kan gjøre læring både<br>morsom, spennede og mer praktisk.😁</span>
+    <!-- fikk dette bilde fra denne nettsiden Uniforum UiO og kilde: https://www.uniforum.uio.no/nyheter/2017/08/bilder/colourbox15159768.jpg-roboter.jpg -->
+    <span class="rotate-span"> <img src="RSpictures/mangeroboter.jpg" alt="mange roboter" id="bilde3T"></span>
+  </div>
+
+  <!--bytte mellxom lærere-->
+  <div>
+    <div id="activate"></div>
+    <div class="container-teacher">
+      <!-- jeg redigerte dette bilde -->
+      <img src="RSpictures/teacher.png" alt="lærer robot" class="teacher">
+    </div>
+    <div class="container-teacher-dancing">
+      <!-- her har jeg gif fra denne nettsiden TIM og kilde: https://fcit.usf.edu/matrix/wp-content/uploads/2017/01/DanceBot-3-Sm.gif -->
+      <img src="RSpictures/danserobot.gif" alt="lærer robot som danser" class="teacher-dancing">
+    </div>
+
+    <!--en rød knapp (ikke trykk på den!)-->
+    <div class="button1">
+      <span id="span-doNot">Do not</span>
+      <a href="#activate" class="red-button"></a>
+      <span id="span-push"><strong>PUSH!</strong></span>
+    </div>
+    <!--en blå knapp (slutter å danse)-->
+    <div class="button2">
+      <span id="span-stop">Stop</span>
+      <a href="#" class="blue-button"></a>
+      <span id="span-dancing"><strong>DANCE!</strong></span>
+    </div>
+
+    <!-- her har jeg gif fra denne nettsiden GIPHY og kilde: https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnd6dDl2NGg5dHNiNnplbzY2anB2dmhiYTFsaDU3azAyempybWJuZCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/Qqy23xAbMWiU7azWvD/giphy.webp -->
+    <img src="RSpictures/disco.png" alt="disco kule" class="disco-ball">
+    <!--lys av-->
+    <div class="light-off"></div>
+    <!--disco lys-->
+    <div class="light"></div>
+  </div>
+
+  <!--klokke-->
+  <div class="container-clock">
+    <div class="clock">
+      <div class="minuthand"></div>
+      <div class="hourhand"></div>
+    </div>
+  </div>
+
+  <!--vindu-->
+  <div class="window">
+    <!--ramme 1-->
+    <div class="line" id="line1"></div>
+    <!--ramme 2-->
+    <div class="line" id="line2"></div>
+    <!--vindu glass-->
+    <div class="glass"></div>
+    <!--himmel-->
+    <div class="sky">
+      <!--sol-->
+      <div class="sun"></div>
+      <!--drone-->
+      <!-- fikk dette bilde fra denne nettsiden Mec shopping og kilde: https://thumbs.dreamstime.com/b/drone-image-cute-image-isolated-quadcopter-camera-drone-image-cute-image-isolated-quadcopter-camera-vector-282688475.jpg -->
+      <img src="RSpictures/drone.png" alt="drone" class="drone">
+      <!--tre-->
+      <!-- fikk dette bilde fra denne nettsiden Pinterest og kilde: https://i.pinimg.com/736x/fe/fe/44/fefe4472da490edabdf71bd471352f15.jpg -->
+      <img src="RSpictures/tree.png" alt="tree" class="tree">
+      <!--gress-->
+      <div class="grass"></div>
+    </div>
+  </div>
+
+  <!--gulve-->
+  <div class="ground">
+    <!--søppelkassen-->
+    <div id="open"></div>
+    <div class="container-garbagecan">
+      <a href="#open">
+        <div class="garbagecan">
+          <!--søppelkasse hodet-->
+          <div class="garbagecan-head"></div>
+          <!--søppelkasse pedal-->
+          <div class="garbagecan-pedal"></div>
+        </div>
+      </a>
+    </div>
+    <!--bilde av mini robot-->
+    <!-- fikk dette bilde fra denne nettsiden Dribble og kilde: https://cdn.dribbble.com/userupload/12555912/file/original-51980659d015ade101860977adaaa345.png?resize=1600x1200&vertical=center -->
+    <img src="RSpictures/minirobot.png" alt="Mini robot" class="mini-robot">
+    <!--lukke søppelkassen-->
+    <a href="#" class="close-garbage">Lukk</a>
+
+    <!--pult-->
+    <div class="table">
+      <!--bok-->
+      <div class="container-book">
+        <a href="#innhold">
+          <!-- fikk dette bilde fra denne nettsiden Vecteezy og kilde: https://static.vecteezy.com/system/resources/previews/043/012/104/large_2x/open-book-illustration-2d-design-free-vector.jpg -->
+          <img src="RSpictures/bok.png" alt="bok" class="book">
+        </a>
+      </div>
+    </div>
+  </div>
+  <!--bok sidene-->
+  <div id="innhold">
+    <!--side 1-->
+    <div class="page" id="page1">
+      <h3>Informasjon om Mini-Robot</h3>
+      <p>
+        <strong>Fordel:</strong><br>
+        Kan sveve/fly, så den kommer lett til steder.<br>
+        Den er praktisk som en "sidekick" assistent. <br>
+        Den har en Søt og vennlig design som føles trygg og hyggelig å ha rundt seg.
+      </p>
+      <br>
+      <p>
+        <strong>Ulempe:</strong><br>
+        Fordi den svever med magnetisk teknologi, <br>
+        kan sterke magnetfelt eller elektronikk i nærheten forstyrre navigasjonen, <br>
+        noe som gjør at den kan begynne å miste kontroll midlertidig.
+      </p>
+    </div>
+    <!--side 2-->
+    <div class="page" id="page2">
+      <!--x-ut knappen til boken-->
+      <a href="#" class="close-book">X</a>
+      <h3>Her har du bilde av Mini-Robot</h3>
+      <!-- fikk dette bilde fra denne nettsiden Dribble og kilde: https://cdn.dribbble.com/userupload/12555912/file/original-51980659d015ade101860977adaaa345.png?resize=1600x1200&vertical=center -->
+      <img src="RSpictures/minirobot.png" alt="Mini-Robot" class="mini-robot-book">
+    </div>
+  </div>
+  <!--ekstra lag i bakrunnen når man ser sidene-->
+  <div class="overlay"></div>
+</main>
+</body>
+</html>

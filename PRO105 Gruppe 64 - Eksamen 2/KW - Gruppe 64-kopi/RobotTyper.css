@@ -1,0 +1,548 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+/*Her har jeg lagt til egen font */
+@font-face {
+  font-family: cyber;
+  src: url(fonts/cyberion/Cyberion-Demo.otf);
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Her ligger animasjonene. Jeg har brukt bitte litt AI her*/
+
+/* Lager en smooth transformasjon når man bytter mellom robotene */
+@keyframes slideFade {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Gjør at bildene får en flytende effekt på seg */
+@keyframes idleFloat {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+/* Animasjon som gjør at teksten har en glødende puls*/
+@keyframes colorPulse {
+  0% {
+    text-shadow: 0 0 0px limegreen, 0 0 0px limegreen;
+  }
+  50% {
+    text-shadow: 0 0 8px limegreen, 0 0 16px limegreen;
+  }
+  100% {
+    text-shadow: 0 0 0px limegreen, 0 0 0px limegreen;
+  }
+}
+@keyframes colorPulse-2 {
+  0% {
+    text-shadow: 0 0 0px limegreen, 0 0 0px limegreen;
+  }
+  50% {
+    text-shadow: 0 0 10px limegreen, 0 0 20px limegreen;
+  }
+  100% {
+    text-shadow: 0 0 0px limegreen, 0 0 0px limegreen;
+  }
+}
+/* Animasjon som gjør at rammen har en glødene puls*/
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 10px limegreen;
+  }
+  50% {
+    box-shadow: 0 0 25px cyan;
+  }
+  100% {
+    box-shadow: 0 0 10px limegreen;
+  }
+}
+
+.container {
+  background-color: black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+.top {
+  display: flex;
+  justify-content: center;
+}
+.header {
+  position: absolute;
+  top: -0.5%;
+  display: flex;
+  justify-content: center;
+
+  font-family: cyber;
+
+  background-color: black;
+  color: white;
+
+  width: 100%;
+  height: 145px;
+
+  animation-name: colorPulse;
+  animation-duration: 5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.list {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 100px;
+  position: absolute;
+  top: 10%;
+  width: 100%;
+}
+.list label {
+  padding: 14px 100px;
+
+  border: 2px solid limegreen;
+  border-radius: 100px;
+}
+/* For å ikke se radio knappene */
+.container input {
+  display: none;
+}
+/* Får knappene til å gløde litt når man holder musen over de og musen blir til en peker*/
+.list label:hover {
+  box-shadow: 1px 1px 20px lime;
+  cursor: pointer;
+}
+
+
+.main {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  color: white;
+
+  width: 100%;
+  height: 95vh;
+}
+.glowContainer {
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  height: 15%;
+
+  border: 3px solid limegreen;
+  box-shadow: 0 0 20px limegreen;
+
+  animation-name: glowPulse;
+  animation-duration: 3s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+.message {
+  font-family: cyber;
+  text-align: center;
+  width: 80%;
+  font-size: 50px;
+  opacity: 0.8;
+
+  animation-name: colorPulse-2;
+  animation-duration: 3s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+.homeScreen-btn{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: absolute;
+  bottom: 10%;
+  left: 2.5%;
+
+  border: 2px dotted limegreen;
+  border-radius: 100px;
+
+  text-decoration: none;
+  color: white;
+
+  height: 50px;
+  width: 150px;
+}
+.homeScreen-btn:hover{
+  box-shadow: 1px 1px 20px lime;
+  cursor: pointer;
+}
+
+/* Jeg så på en YouTube video og brukte litt AI for dette. 
+Link til YouTube videoen: https://www.youtube.com/watch?v=NfW_5Y1RZQ4&t=457s*/
+#opt1:checked ~ .top .list label[for="opt1"],
+#opt2:checked ~ .top .list label[for="opt2"],
+#opt3:checked ~ .top .list label[for="opt3"] {
+  color: white;
+  background-color: black;
+  border: 2px solid lime;
+  box-shadow: 2px 1px 40px 1px rgb(1, 221, 4);
+}
+/* Her ligger felles koden for overskrifter og paragrafer */
+h2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+  color: limegreen;
+  text-shadow: 0 0 1px white, 0 0 2px white;
+  font-size: 50px;
+  z-index: 0;
+}
+p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: black;
+  width: 50%;
+  height: 25%;
+}
+/* Jeg setter height til 1px for at bildene ikke skal dekke hele siden før man trykker på en av knappene / robot typene */
+.slider img {
+  height: 1px;
+}
+.robots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: black;
+  color: white;
+
+  width: 50px;
+  height: 40px;
+}
+.backBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: black;
+  color: white;
+
+  width: 50px;
+  height: 40px;
+}
+/* Her har jeg satt top til -100% slik at teksten ikke dekker til hele siden før man trykker på en av knappene / robot typene */
+.info {
+  opacity: 0;
+  position: absolute;
+  top: -100%;
+}
+
+/* Her ligger det som dukker opp når man trykker på de forskejllige knappene / robot typene */
+
+/* Her har jeg samlet alle robot typene, siden de deler samme side størrelse, farge og animasjon */
+#opt1:checked ~ .main #robot1,
+#opt2:checked ~ .main #robot2,
+#opt3:checked ~ .main #robot3 {
+  position: absolute;
+  top: 20.5%;
+
+  background-color: black;
+  color: white;
+
+  width: 95%;
+  height: 77vh;
+
+  opacity: 1;
+  animation-name: slideFade;
+  animation-duration: 1s;
+  animation-timing-function: ease-out;
+}
+
+/* Dette får "STATUS ONLINE" meldingen til å forsvinne når man trykker på en av knappene */
+#opt1:checked ~ .main .glowContainer,
+#opt2:checked ~ .main .glowContainer,
+#opt3:checked ~ .main .glowContainer {
+  display: none;
+}
+#opt1:checked ~ .main .homeScreen-btn,
+#opt2:checked ~ .main .homeScreen-btn,
+#opt3:checked ~ .main .homeScreen-btn {
+  display: none;
+}
+
+/* Robot 1 */
+
+/* Her ligger koden for overskriften og paragrafen */
+
+#opt1:checked ~ .main #robot1 h2 {
+  position: absolute;
+  top: 22%;
+  left: 17.5%;
+  transform: translate(-50%, -50%);
+  width: 40%;
+  height: 40px;
+}
+#opt1:checked ~ .main #robot1 p {
+  position: absolute;
+  top: 35%;
+  left: 2%;
+}
+
+/* Her ligger det som gjør at man kan velge mellom bilder å se. Jeg fikk hjelp av en YouTube video på dette. 
+Her er linken: https://www.youtube.com/watch?v=McPdzhLRzCg */
+
+#opt1:checked ~ .main #robot1 .slider-wrapper {
+  position: absolute;
+  left: 70%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  max-width: 30%;
+  height: 500px;
+  width: fit-content;
+}
+#opt1:checked ~ .main #robot1 .slider {
+  display: flex; /* display: flex her gjør at bildene scroller horisontalt */
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+
+  height: 90%;
+  width: 100%;
+}
+#opt1:checked ~ .main #robot1 .slider img {
+  flex: 0 0 100%; /* Flex gjør at bare ett bilde er synlig om gangen. Siden det ligger 3 bilder etter hverandre trenger vi det.*/
+  height: 100%;
+  width: 100%;
+
+  animation-name: idleFloat;
+  animation-duration: 3s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+#opt1:checked ~ .main #robot1 .slider-nav {
+  display: flex;
+  column-gap: 15px;
+  position: absolute;
+  bottom: 10%;
+  left: 45%;
+  transform: translate(-50%);
+}
+#opt1:checked ~ .main #robot1 .slider-nav a {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: white;
+  opacity: 0.75;
+  transition: opacity;
+  transition-timing-function: ease;
+  transition-duration: 250ms;
+}
+#opt1:checked ~ .main #robot1 .slider-nav a:hover {
+  opacity: 1;
+  box-shadow: 1px 1px 10px 0.5px white;
+  background-color: lime;
+}
+
+/* Her ligger koden for tilbake knappen */
+
+#opt1:checked ~ .main #robot1 label {
+  padding: 10px 50px;
+
+  border: 2px dotted limegreen;
+  border-radius: 100px;
+
+  position: absolute;
+  bottom: 10%;
+  left: 2.5%;
+}
+#opt1:checked ~ .main #robot1 label:hover {
+  box-shadow: 1px 1px 20px lime;
+  cursor: pointer;
+}
+/* Robot 2 */
+
+/* Her ligger koden for overskriften og paragrafen */
+#opt2:checked ~ .main #robot2 h2 {
+  position: absolute;
+  top: 22%;
+  left: 17.5%;
+  transform: translate(-50%, -50%);
+  width: 40%;
+  height: 40px;
+}
+#opt2:checked ~ .main #robot2 p {
+  position: absolute;
+  top: 35%;
+  left: 2%;
+}
+/* Her ligger det som gjør at man kan velge mellom bilder å se*/
+
+#opt2:checked ~ .main #robot2 .slider-wrapper {
+  position: absolute;
+  left: 70%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  max-width: 30%;
+  height: 500px;
+  width: fit-content;
+}
+#opt2:checked ~ .main #robot2 .slider {
+  display: flex; /* display: flex her gjør at bildene scroller horisontalt */
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+
+  height: 90%;
+  width: 100%;
+}
+#opt2:checked ~ .main #robot2 .slider img {
+  flex: 0 0 100%; /* Flex gjør at bare ett bilde er synlig om gangen. Siden det ligger 3 bilder etter hverandre trenger vi det.*/
+  height: 100%;
+  width: 100%;
+
+  animation-name: idleFloat;
+  animation-duration: 3s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+#opt2:checked ~ .main #robot2 .slider-nav {
+  display: flex;
+  column-gap: 15px;
+  position: absolute;
+  bottom: 8%;
+  left: 40%;
+  transform: translate(-50%);
+}
+#opt2:checked ~ .main #robot2 .slider-nav a {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: white;
+  opacity: 0.75;
+  transition: opacity;
+  transition-timing-function: ease;
+  transition-duration: 250ms;
+}
+#opt2:checked ~ .main #robot2 .slider-nav a:hover {
+  opacity: 1;
+  box-shadow: 1px 1px 10px 0.5px white;
+  background-color: lime;
+}
+/* Her ligger koden for tilbake knappen */
+
+#opt2:checked ~ .main #robot2 label {
+  padding: 10px 50px;
+
+  border: 2px dotted limegreen;
+  border-radius: 100px;
+
+  position: absolute;
+  bottom: 10%;
+  left: 2.5%;
+}
+#opt2:checked ~ .main #robot2 label:hover {
+  box-shadow: 1px 1px 20px lime;
+  cursor: pointer;
+}
+
+/* Robot 3 */
+
+#opt3:checked ~ .main #robot3 h2 {
+  position: absolute;
+  top: 22%;
+  left: 22.5%;
+  transform: translate(-50%, -50%);
+  width: 45%;
+  height: 40px;
+}
+#opt3:checked ~ .main #robot3 p {
+  position: absolute;
+  top: 35%;
+  left: 2%;
+}
+/* Her ligger det som gjør at man kan velge mellom bilder å se*/
+
+#opt3:checked ~ .main #robot3 .slider-wrapper {
+  position: absolute;
+  left: 70%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 30%;
+  height: 500px;
+  width: fit-content;
+}
+#opt3:checked ~ .main #robot3 .slider {
+  display: flex; /* display: flex her gjør at bildene scroller horisontalt */
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+
+  height: 90%;
+  width: 100%;
+}
+#opt3:checked ~ .main #robot3 .slider img {
+  flex: 0 0 100%; /* Flex gjør at bare ett bilde er synlig om gangen. Siden det ligger 3 bilder etter hverandre trenger vi det.*/
+  height: 100%;
+  width: 100%;
+
+  animation-name: idleFloat;
+  animation-duration: 3s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+#opt3:checked ~ .main #robot3 .slider-nav {
+  display: flex;
+  column-gap: 15px;
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translate(-50%);
+}
+#opt3:checked ~ .main #robot3 .slider-nav a {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: white;
+  opacity: 0.75;
+  transition: opacity;
+  transition-timing-function: ease;
+  transition-duration: 250ms;
+}
+#opt3:checked ~ .main #robot3 .slider-nav a:hover {
+  opacity: 1;
+  box-shadow: 1px 1px 10px 0.5px white;
+  background-color: lime;
+}
+/* Her ligger koden for tilbake knappen */
+
+#opt3:checked ~ .main #robot3 label {
+  padding: 10px 50px;
+
+  border: 2px dotted limegreen;
+  border-radius: 100px;
+
+  position: absolute;
+  bottom: 10%;
+  left: 2.5%;
+}
+#opt3:checked ~ .main #robot3 label:hover {
+  box-shadow: 1px 1px 20px lime;
+  cursor: pointer;
+}

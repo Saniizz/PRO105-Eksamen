@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Roboter i fremtiden</title>
+  <link rel="stylesheet" href="RF.css"/>
+</head>
+<body>
+
+<!-- Hovedramme for hele siden slik at layout kan styres samlet i CSS -->
+<div class="ramme">
+
+  <!-- Bakgrunnsbilde, hentet fra: https://giphy.com/gifs/visuals-network-connectivity-YnexM9LwlwGu4Z1QnS -->
+  <img class="bakgrunn" src="RFpictures/bg_darkblue.jpg" alt="Abstrakt mørk blå bakgrunn" />
+
+  <!-- Tilbakeknapp til hovedsiden , holdes enkel for å passe stilen i resten av prosjektet -->
+  <a href="homepage.html" class="hjem-knapp">← Back To Home</a>
+
+  <!-- Midtsirkelen er hovedområdet -->
+  <div class="midtsirkel">
+
+    <!-- X-knapp som nullstiller visningen tilbake til forsiden -->
+    <div class="lukke-knapp">
+      <a href="#start" class="lukke-lenke">X</a>
+    </div>
+
+
+    <!-- Helsefelt som beskriver roboter i helse og omsorgssektoren, vises når brukeren klikker på den dedikerte sirkelen -->
+    <!-- Bildet er hentet fra: https://www.expresshealthcare.in/news/leading-medical-robots-used-in-healthcare-globaldata/415951/ -->
+    <div class="innhold helse-container" id="helse">
+      <h2>Helse</h2>
+      <img class="container-bilde" src="RFpictures/health_robot.jpg" alt="Robot ved operasjonsbord" />
+      <p>
+       Innen 2050 forventes roboter å bli en helt naturlig del av dagliglivet, og mange hjem kan ha flere typer roboter som samarbeider. 
+       De vil ikke bare utføre tradisjonelle husarbeidsoppgaver som rengjøring, matlaging og handling, men også fungere som intelligente assistenter som tilpasser 
+       seg familiens rutiner. Roboter hjemme kan blant annet:
+      </p>
+
+      <ul>
+        <li>Utføre praktiske oppgaver som støvsuging, vasking, matlaging, rydding og mindre reparasjoner.</li>
+        <li>Hjelpe med planlegging av hverdagen ved å håndtere avtaler, varslinger og automatisk organisering av gjøremål.</li>
+        <li>Gi støtte til eldre og personer med nedsatt funksjonsevne, for eksempel ved å hente gjenstander, minne om medisiner eller tilby fysisk assistanse.</li>
+      </ul>
+    </div>
+
+    <!-- Hjemfelt som beskriver roboter i hverdagen hjemme, vises når brukeren klikker på den dedikerte sirkelen -->
+    <!-- Bildet er hentet fra: https://aibusiness.com/automation/humanoid-robot-company-releases-next-gen-home-humanoid -->
+    <div class="innhold hjem-container" id="hjem">
+      <h2>Hjem</h2>
+      <img class="container-bilde" src="RFpictures/home_robot.jpg" alt="Robot i et hjem" />
+      <p>
+       Innen 2050 forventes roboter å bli en naturlig del av hverdagen hjemme. De vil kunne utføre vanlige oppgaver som rengjøring, matlaging, handling og enkel reparasjon, 
+       og dermed frigjøre tid til andre aktiviteter. Roboter vil også kunne fungere som personlige assistenter som planlegger dagen, passer på sikkerheten i hjemmet og 
+       tilpasser seg familiens rutiner gjennom sensorer og læring over tid. I tillegg kan de gi støtte til eldre og personer med nedsatt funksjonsevne ved å hjelpe med mobilitet, 
+       medisiner og daglige gjøremål. Smarte hjem kombinert med AI gjør at robotene kan lære av brukerne og gi mer personlig og presis hjelp. Utfordringene blir personvern, 
+       datasikkerhet og at folk må føle seg trygge på å ha avanserte roboter i hjemmet, men løses dette godt, kan robotene bli en viktig del av et tryggere 
+       og mer effektivt hjemmeliv.
+      </p>
+    </div>
+
+    <!-- Skolefelt som beskriver roboter i undervisning og klasserom, vises når brukeren klikker på den dedikerte sirkelen -->
+    <!-- Bildet er hentet fra: https://dubai-sms.com/will-robots-replace-teachers/ -->
+    <div class="innhold skole-container" id="skole">
+      <h2>Skole</h2>
+      <img class="container-bilde" src="RFpictures/school_robot.jpg" alt="Robot med elev" />
+      <p>
+       I 2050 kan roboter bli en integrert del av undervisningen og være til stede i klasserommet som aktive læringsassistenter. De kan hjelpe elever én-til-én, 
+       tilpasse oppgaver etter nivå og forklare fagstoff på nye måter som passer ulike læringsstiler. I tillegg kan roboter bidra til å holde struktur i klasserommet, 
+       registrere fravær, organisere materiell og støtte lærere med tidkrevende administrative oppgaver. For elever med spesielle behov kan roboter gi personlig tilrettelegging,
+       ekstra forklaringer eller praktisk støtte som ellers ville krevd mye ressurser. Avanserte AI-systemer kan samtidig analysere elevenes fremgang og gi tidlige varsler 
+       hvis noen faller bak, slik at læreren kan gripe inn før problemer oppstår. Det åpner for mer målrettet og inkluderende undervisning. Samtidig blir utfordringene riktig 
+       bruk av teknologi, datasikkerhet og å sikre at robotene støtter menneskelige relasjoner og læringsmiljøet.
+      </p>
+    </div>
+
+    <!-- Sikkerhetsfelt som beskriver både sivile og militære bruksområder, vises når brukeren klikker på den dedikerte sirkelen -->
+    <!-- Bildet er hentet fra: https://constitutionaldiscourse.com/the-future-of-robotic-warfare-ethical-and-strategic-challenges/ -->
+    <div class="innhold sikkerhet-container" id="sikkerhet">
+      <h2>Sikkerhet</h2>
+      <img class="container-bilde" src="RFpictures/security_robot.jpg" alt="Robot i krig" />
+      <p>
+       Sikkerhetsbransjen beveger seg stadig mer i retning av autonome systemer og AI-styrte løsninger, både i det sivile og militære. Roboter og droner kan patruljere 
+       områder, håndtere farlige situasjoner og analysere trusler langt raskere og mer presist enn mennesker. I militæret kan intelligente forsvarssystemer støtte soldater, 
+       utføre rekognosering og redusere risiko i felt ved å ta over de mest risikofylte oppgavene. I tillegg kan avanserte sensorer og overvåkingsroboter gi et mer helhetlig 
+       situasjonsbilde og reagere på trusler før mennesker rekker å oppfatte dem. Denne utviklingen åpner også for mer forebyggende sikkerhetsarbeid, der robotene kan 
+       identifisere mønstre og avdekke risiko tidlig. Samtidig krever det god kontroll på personvern, datasikkerhet og risiko for teknologiske feil. Dersom dette 
+       balanseres riktig, kan fremtidens sikkerhetsarbeid bli både tryggere og mer effektivt, uten at det føles som man lever midt i en science-fiction-film.
+      </p>
+    </div>
+
+    <!-- Industrifelt som beskriver roboter i produksjon og arbeidsliv, vises når brukeren klikker på den dedikerte sirkelen -->
+    <!-- Bildet er hentet fra: https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050 -->
+    <div class="innhold industri-container" id="industri">
+      <h2>Industri</h2>
+      <img class="container-bilde" src="RFpictures/industry_robot.jpg" alt="Robot pakker i varelager" />
+      <p>
+       Fremtidens industri kan domineres av avanserte roboter som arbeider i fabrikker, lagerhaller og produksjonslinjer. Disse robotene kan håndtere farlige oppgaver, 
+       tunge løft og presisjonsarbeid som krever høy nøyaktighet, mens mennesker fokuserer på planlegging, drift og kvalitetssikring. I flere bransjer, også den militære, 
+       kan robotiserte systemer stå for vedlikehold, logistikk og komplekse operasjoner som tidligere var for risikofylte eller tidkrevende for mennesker. Slik teknologi gir 
+       mulighet for produksjon døgnet rundt og reduserer stopp i produksjonslinjen. I tillegg kan robotene samarbeide i nettverk som tilpasser seg endringer i etterspørsel og 
+       ressurstilgang. AI vil fortsatt støtte robotene med koordinering, analyse og feildeteksjon, men hovedrollen ligger i selve robotteknologien og dens kapasitet til å jobbe 
+       kontinuerlig. Samtidig skaper utviklingen behov for streng sikkerhet, god kvalitetskontroll og nye typer kompetanse i arbeidsstyrken. Lykkes man med dette, kan industrien 
+       i 2050 bli mer effektiv, trygg og robust enn noen gang.
+      </p>
+    </div>
+
+    <!-- Transportfelt som beskriver roboter og autonome løsninger i trafikk og logistikk, vises når brukeren klikker på den dedikerte sirkelen -->
+    <!-- Bildet av transport-robot/selvkjørende løsning, hentet fra: https://www.nytimes.com/2016/01/10/technology/farhad-and-mikes-week-in-tech-cars-with-and-without-drivers.html -->
+    <div class="innhold transport-container" id="transport">
+      <h2>Transport</h2>
+      <img class="container-bilde" src="RFpictures/transport_robot.jpg" alt="Bil uten bilratt" />
+      <p>
+       Transportsektoren kan i stor grad drives av autonome og robotiserte løsninger som gjør reiser tryggere, raskere og mer effektive. Selvkjørende kjøretøy kan ta over mye av 
+       trafikken, mens robotstyrte systemer håndterer lasting, logistikk, ruteoptimalisering og vedlikehold av både kjøretøy og infrastruktur. Droner kan stå for raske leveranser,
+       nødhjelpstransport og bidra til bedre trafikkoversikt gjennom kontinuerlig overvåkning fra luften. I tillegg kan flyplasser, havner og togsystemer bli sterkt automatisert,
+       noe som reduserer forsinkelser og menneskelige feil. Robotene kan også kommunisere med hverandre for å unngå kollisjoner og optimalisere reiseruter i sanntid. 
+       AI koordinerer systemene, men robotene utfører mesteparten av det praktiske arbeidet. Utfordringer som sikkerhet, teknisk pålitelighet og regulering må likevel løses nøye.
+      </p>
+    </div>
+
+    <!-- Forsiden som vises først og når brukeren trykker på X-knappen -->
+    <!-- Bildet som brukes er hentet fra: https://commons.wikimedia.org/wiki/File:World_map_blank_without_borders.svg -->
+   <div class="forside" id="start">
+    <h2>FREMTIDEN 2050</h2>
+    <img class="verden" src="RFpictures/world.jpg" alt="Kart av verden">
+    <p>Trykk på en sirkel for å se bilde og forklaring om de forskjellige feltene.</p>
+</div>
+
+  </div>
+
+  <!-- Sirklene rundt midtsirkelen fungerer som menyknapper til de ulike temaene -->
+  <div class="sirkler">
+    <a class="sirkel helse" href="#helse">Helse</a>
+    <a class="sirkel hjem" href="#hjem">Hjem</a>
+    <a class="sirkel skole" href="#skole">Skole</a>
+    <a class="sirkel sikkerhet" href="#sikkerhet">Sikkerhet</a>
+    <a class="sirkel industri" href="#industri">Industri</a>
+    <a class="sirkel transport" href="#transport">Transport</a>
+  </div>
+
+
+</div>
+
+</body>
+</html>
+
+<!--
+    Jeg har brukt AI som et støtteverktøy i arbeidet med denne HTML filen. Jeg brukte det til å skrive utkast til tekstene
+    og til å kvalitetssjekke at strukturen, oppbygningen og løsningene jeg valgte var faglig riktige.
+    AI har også vært nyttig for å få forslag til hvordan jeg kunne forbedre enkelte formuleringer og gjøre siden mer oversiktlig.
+
+    All praktisk arbeid er gjort av meg. Etter å ha brukt AI som støtte, har jeg manuelt justert, kvalitetssjekket og tilpasset alle deler
+    av koden for å sikre at både funksjonaliteten, layouten og helheten passer oppgaven og uttrykket jeg ønsket å skape.
+-->

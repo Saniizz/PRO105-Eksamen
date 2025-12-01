@@ -1,0 +1,712 @@
+body{
+    margin: 0;
+    background-color: rgb(251, 249, 180);
+}
+
+/*style til hjemmesiden knappen*/
+.home-button{
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    transform: translate(-50%, -50%);
+    background-color: rgb(29, 176, 29);
+    color: white;
+    border: 0.7vh solid rgb(0, 120, 44);
+    padding: 2vh;
+    border-radius: 15%;
+    font-size: 3vh;
+    text-decoration: none;
+}
+
+/*tavle*/
+.chalkboard{
+    position: absolute;
+    top: 28%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    background-color: darkgreen;
+    border-top: 2vh solid rgb(96, 54, 16);
+    border-left: 2vh solid saddlebrown;
+    border-right: 2vh solid saddlebrown;
+    border-bottom: 2vh solid rgb(96, 54, 16);
+    height: 35vh;
+    width: 35vw;
+}
+/*emne og tema sinn utsene og posisjon*/
+.topic{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3vh;
+    height: 5vh;
+    width: 100%;
+    color: white;
+}
+/*emne*/
+.topic h2{
+    margin-right: auto;
+    padding-left: 1vw;
+}
+/*dag*/
+.topic h3{
+    margin-left: auto;
+    padding-right: 1vw;
+}
+/*rotere mellom tekst og bilder*/
+.rotate-span{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3.5vh;
+    animation-name: rotate;
+    animation-duration: 30s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+/*bilde stÃ¸relse inne i tavlen*/
+#bilde1T{height: 25vh; width: 18vw; margin-top: 3vh;}
+#bilde2T{height: 25vh; width: 18vw; margin-top: 3vh;}
+#bilde3T{height: 25vh; width: 18vw; margin-top: 3vh;}
+/*roterer mellom vÃ¦r innhold i tavlen med en forsinket animasjon*/
+.rotate-span:nth-child(2) {animation-delay: 0s; color: skyblue;}
+.rotate-span:nth-child(3) {animation-delay: 5s; opacity: 0;}
+.rotate-span:nth-child(4) {animation-delay: 10s; color: gold; opacity: 0;}
+.rotate-span:nth-child(5) {animation-delay: 15s; opacity: 0;}
+.rotate-span:nth-child(6) {animation-delay: 20s; color: white; opacity: 0;}
+.rotate-span:nth-child(7) {animation-delay: 25s; opacity: 0;}
+/*animasjon som roterer innhold til tavlen*/
+@keyframes rotate{
+    0%, 20%{opacity: 1;}
+    20%, 100%{opacity: 0;}
+}
+
+/*positionen til robot lÃ¦reren*/
+.container-teacher{
+    position: absolute;
+    top: 55%;
+    left: 35%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+/*robot lÃ¦rer*/
+.teacher{
+    height: 40vh;
+    width: 15vw;
+    display: block;
+}
+/*positionen til danse robot lÃ¦rer*/
+.container-teacher-dancing{
+    position: absolute;
+    top: 55%;
+    left: 32%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+/*danse robot lÃ¦rer*/
+.teacher-dancing{
+    height: 40vh;
+    width: 25vw;
+    display: none;
+}
+/*bytter mellom lÃ¦rerene*/
+#activate:target ~ .container-teacher .teacher{
+    display: none;
+}
+#activate:target ~ .container-teacher-dancing .teacher-dancing{
+    display: block;
+}
+
+/*metal bakrunnen til rÃ¸de knappen*/
+.button1{
+    font-size: 2.5vh;
+    text-align: center;
+    position: absolute;
+    top: 32%;
+    left: 83%;
+    transform: translate(-50%, -50%);
+    height: 15vh;
+    width: 4vw;
+    background-color: rgb(170, 170, 170);
+    border: 1vh solid gray;
+}
+/*selve rÃ¸de knappen*/
+.red-button{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: red;
+    border: 1vh solid crimson;
+    border-radius: 50%;
+    height: 4.5vh;
+    width: 2vw;
+    opacity: 1;
+}
+/*musen over den rÃ¸de knappen*/
+.red-button:hover{
+    background-color: rgb(255, 100, 100);
+    border: 1vh solid red;
+    cursor: pointer;
+}
+/*tekst "Do not"*/
+#span-doNot{color: white;}
+/*tekst "PUSH!"*/
+#span-push{
+    position: absolute;
+    top: 90%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: red;
+}
+/*her blir den rÃ¸de knappen borte*/
+#activate:target ~ .button1{
+    display: none;
+}
+#activate:target ~ .button1 .red-button{
+    display: none;
+}
+#activate:target ~ .button1 #span-doNot{
+    display: none;
+}
+#activate:target ~ .button1 #span-push{
+    display: none;
+}
+
+/*metal bakrunnen til blÃ¥ knappen*/
+.button2{
+    font-size: 2.5vh;
+    text-align: center;
+    position: absolute;
+    top: 32%;
+    left: 78%;
+    transform: translate(-50%, -50%);
+    height: 15vh;
+    width: 4vw;
+    background-color: rgb(87, 105, 132);
+    border: 1vh solid rgb(70, 78, 97);
+    display: none;
+    z-index: 3;
+}
+/*blÃ¥*/
+.blue-button{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: dodgerblue;
+    border: 1vh solid blue;
+    border-radius: 50%;
+    height: 4.5vh;
+    width: 2vw;
+    display: none;
+}
+/*musen over den blÃ¥ knappen*/
+.blue-button:hover{
+    background-color: lightskyblue;
+    border: 1vh solid dodgerblue;
+    cursor: pointer;
+}
+/*tekst "Stop"*/
+#span-stop{color: white; display: none;}
+/*tekst "DANCING!"*/
+#span-dancing{
+    position: absolute;
+    top: 90%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgb(0, 64, 255);
+    display: none;
+}
+/*her viser det fram alt av den blÃ¥ knappen*/
+#activate:target ~ .button2{
+    display: block;
+    animation-name: fadeIn; /*Denne animasjoen er helt nede i koden*/
+    animation-duration: 2s;
+    animation-timing-function: ease-in-out;
+}
+#activate:target ~ .button2 .blue-button{
+    display: block;
+    animation-name: fadeIn;
+    animation-duration: 2s;
+    animation-timing-function: ease-in-out;
+}
+#activate:target ~ .button2 #span-stop{
+    display: block;
+    animation-name: fadeIn;
+    animation-duration: 2s;
+    animation-timing-function: ease-in-out;
+}
+#activate:target ~ .button2 #span-dancing{
+    display: block;
+    animation-name: fadeIn;
+    animation-duration: 2s;
+    animation-timing-function: ease-in-out;
+}
+
+/*disco kule*/
+.disco-ball{
+    display: none;
+    position: absolute;
+    top: 15%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    height: 35vh;
+    width: 15vw;
+}
+/*lys av*/
+.light-off{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    z-index: 2;
+    animation-name: on;
+    animation-duration: 2s;
+    animation-timing-function: ease-in-out;
+}
+/*animasjoen for lys av*/
+@keyframes on{
+    0%{display: block; background-color: black;}
+    100%{background-color: rgba(0, 0, 0, 0);}
+}
+/*disco lys*/
+.light{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    z-index: 2;
+    animation-name: switchLight;
+    animation-duration: 3s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-delay: 0.3s;
+}
+/*animasjon for disco lys*/
+@keyframes switchLight{
+    0%{background-color: rgba(61, 84, 159, 0.5);}
+    30%{background-color: rgba(168, 93, 168, 0.5);}
+    60%{background-color: rgba(179, 152, 1, 0.5);}
+    90%{background-color: rgba(0, 161, 80, 0.5);}
+    100%{background-color: rgba(61, 84, 159, 0.5);}
+}
+/*viser fram disco kulen*/
+#activate:target ~ .disco-ball{
+    display: block;
+}
+/*viser fram layouten for lys av*/
+#activate:target ~ .light-off{
+    display: block;
+}
+/*her viser disco lyset*/
+#activate:target ~ .light{
+    display: block;
+}
+
+/*posisjonen til klokken*/
+.container-clock{
+    position: absolute;
+    top: 12%;
+    left: 90%;
+    transform: translate(-50%, -50%);
+}
+/*klokke*/
+.clock{
+    height: 12vh;
+    width: 5.5vw;
+    background-color: white;
+    border: 1.5vh solid royalblue;
+    border-radius: 50%;
+}
+/*langeviser*/
+.minuthand{
+    position: absolute;
+    top: 36%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    background-color: black;
+    width: 0.3vw;
+    height: 5vh;
+}
+/*kortviser*/
+.hourhand{
+    position: absolute;
+    top: 58%;
+    left: 42%;
+    transform: translate(-50%, -50%) rotate(45deg);;
+    background-color: black;
+    width: 0.3vw;
+    height: 4vh;
+}
+
+/*vindu*/
+.window{
+    position: absolute;
+    top: 30%;
+    left: 15%;
+    transform: translate(-50%, -50%);
+    height: 30vh;
+    width: 13.5vw;
+    border-top: 2vh solid saddlebrown;
+    border-left: 2vh solid rgb(112, 62, 19);
+    border-right: 2vh solid rgb(112, 62, 19);
+    border-bottom: 2vh solid saddlebrown;
+    overflow: hidden;
+}
+/*vindu ramme position og farge*/
+.line{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: sienna;
+    z-index: 2;
+}
+/*vindu ramme 1*/
+#line1{
+    height: 30vh;
+    width: 1vw;
+}
+/*vindu ramme 2*/
+#line2{
+    height: 2vh;
+    width: 15vw;
+}
+/*glass*/
+.glass{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.3);
+    height: 30vh;
+    width: 13.5vw;
+    z-index: 1;
+}
+/*himmelen*/
+.sky{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 30vh;
+    width: 13.5vw;
+    background-color: skyblue;
+}
+/*sol*/
+.sun{
+    position: absolute;
+    top: 20%;
+    left: 80%;
+    transform: translate(-50%, -50%);
+    height: 5vh;
+    width: 2.3vw;
+    background-color: gold;
+    box-shadow: 0vh 0vh 3vh 2vh rgba(255, 238, 0, 0.5);
+    border-radius: 100%;
+}
+/*drone*/
+.drone{
+    position: absolute;
+    top: 75%;
+    left: -30%;
+    transform: translate(-50%, -50%);
+    height: 8vh;
+    width: 6vw;
+    z-index: 1;
+    animation-name: droneMoving;
+    animation-duration: 20s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+/*animasjon for dronen*/
+@keyframes droneMoving {
+    0%, 20%{
+        top: 60%;
+        left: -50%;
+        transform: rotate(15deg);
+    }
+    20%, 40%{
+        top: 60%;
+        left: 110%;
+        transform: rotate(15deg);
+    }
+    40%, 60%{
+        top: 15%;
+        left: 110%;
+        transform: rotate(-15deg);
+    }
+    60%, 80%{
+        top: 15%;
+        left: 5%;
+        transform: rotate(0deg);
+    }
+    80%, 100%{
+        top: 15%;
+        left: -50%;
+        transform: rotate(-15deg);
+    }
+}
+/*et tre*/
+.tree{
+    position: absolute;
+    top: 76%;
+    left: 80%;
+    transform: translate(-50%, -50%);
+    height: 12.5vh;
+    width: 5vw;
+}
+/*gress*/
+.grass{
+    position: absolute;
+    bottom: 0;
+    height: 3vh;
+    width: 100%;
+    background-color: green;
+}
+
+/*plassering til sÃ¸ppelkassen*/
+.container-garbagecan{
+    position: absolute;
+    top: -15%;
+    left: 88%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+/*sÃ¸ppelboksen*/
+.garbagecan{
+    width: 5.5vw;
+    height: 18vh;
+    background-color: lightgrey;
+}
+/*gjÃ¸r sÃ¸ppelboksen litt stÃ¸rre nÃ¥r musen er over den*/
+.garbagecan:hover{
+    transform: scale(1.1)
+}
+/*sÃ¸ppel loke*/
+.garbagecan-head{
+    position: absolute;
+    top: 0%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6vw;
+    height: 3vh;
+    background-color: gray;
+}
+/*animasjon for sÃ¸ppel loke nÃ¥r den Ã¥pner*/
+#open:target ~ .container-garbagecan .garbagecan-head{
+    transition-property: all;
+    transition-duration: 1s;
+    transition-delay: 0.2s;
+    transition-timing-function: ease-in-out;
+    transform: translateY(-6vh) rotate(100deg);
+}
+/*sÃ¸ppel pedalen*/
+.garbagecan-pedal{
+    position: absolute;
+    top: 85%;
+    left: 10%;
+    transform: translate(-50%, -50%);
+    width: 2vw;
+    height: 1.5vh;
+    background-color: black;
+}
+/*animasjon for sÃ¸ppel pedalen nÃ¥r den Ã¥pner*/
+#open:target ~ .container-garbagecan .garbagecan-pedal{
+    transition-property: all;
+    transition-duration: 1s;
+    transition-delay: 0.1s;
+    transition-timing-function: ease-in-out;
+    transform: translateX(-50%) translateY(1vh);
+}
+/*mini robot bilde*/
+.mini-robot{
+    position: absolute;
+    top: -25%;
+    left: 88%;
+    transform: translate(-50%, -50%);
+    height: 9vh;
+    width: 3vw;
+}
+/*animasjon for bilde nÃ¥r den Ã¥pner*/
+#open:target ~ .mini-robot{
+    top: -65%;
+    rotate: -20deg;
+    transition-property: all;
+    transition-duration: 1s;
+    transition-delay: 0.4s;
+    transition-timing-function: ease-in-out;
+}
+/*stylen og positionen til lukk-knappen*/
+.close-garbage{
+    display: none;
+    position: absolute;
+    top: -20%;
+    left: 96%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    padding: 2vh;
+    background-color: skyblue;
+    color: white;
+    font-size: 3vh;
+    text-decoration: none;
+}
+/*stylen forandrer seg nÃ¥r pilen er over lukk-knappen*/
+.close-garbage:hover{
+    border: 1vh solid royalblue;
+    padding: 2.5vh;
+    transition-property: all;
+    transition-duration: 1s;
+    transition-timing-function: ease-in-out;
+}
+/*gjÃ¸r knappen synelig*/
+#open:target ~ .close-garbage{
+    display: block;
+}
+
+/*bakken*/
+.ground{
+    position: absolute;
+    bottom: 0;
+    height: 35vh;
+    width: 100%;
+    background-color: rgb(106, 159, 123);
+    border-top: 2vh solid rgb(96, 54, 16);
+}
+
+/*pult*/
+.table{
+    position: relative;
+    top: 64%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgb(216, 216, 216);
+    border-top: 1vh solid rgb(170, 170, 170);
+    border-bottom: 1vh solid rgb(170, 170, 170);
+    height: 23vh;
+    width: 30vw;
+
+    /*fikk hjelp fra KI mÃ¥ Ã¥ finne en element til Ã¥ klippe og fÃ¥ sÃ¥nn 3D effekt*/
+    /*justerte innhold selv*/
+    /*start*/
+    clip-path: polygon(
+            10% 0%,
+            90% 0%,
+            100% 100%,
+            0% 100%
+    );/*slutt*/
+}
+
+/*plassering til boken*/
+.container-book{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+/*bok*/
+.book{
+    height: 18vh;
+    width: 12vw;
+}
+/*gjÃ¸r boken litt stÃ¸rre nÃ¥r musen er over den*/
+.book:hover{
+    transform: scale(1.1);
+}
+/*selve innhold i boka*/
+#innhold{
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 72vh;
+    width: 55vw;
+    font-size: 2.8vh;
+    background-color: white;
+    border: 1vh solid black;
+    border-radius: 3vh;
+    overflow: hidden;
+    z-index: 2;
+}
+/*sidene fra boka vises*/
+#innhold:target{
+    display: block;
+    animation-name: fadeIn;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-in-out;
+}
+/*lik utsene for begge sidene*/
+.page{
+    text-align: center;
+    background-color: white;
+    border: 0.5vh solid black;
+    height: 72vh;
+    width: 27.5vw;
+}
+.page h3{
+    font-size: 3.3vh;
+    margin-top: 0;
+    padding: 1.8vh;
+    background-color: royalblue;
+    color: aliceblue;
+}
+/*side 1 i boka*/
+#page1{
+    position: absolute;
+    top: 50%;
+    left: 25%;
+    transform: translate(-50%, -50%);
+}
+/*side 2 i boka*/
+#page2{
+    position: absolute;
+    top: 50%;
+    left: 75%;
+    transform: translate(-50%, -50%);
+}
+/*Mini robot inni i boken*/
+.mini-robot-book{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 40vh;
+    width: 15vw;
+}
+/*lukke boka knapp*/
+.close-book{
+    float: right;
+    color: white;
+    background-color: red;
+    text-decoration: none;
+    padding: 2vh;
+}
+/*ekstralag*/
+.overlay{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.5);
+    z-index: 1;
+}
+/*ekstralaget vises*/
+#innhold:target ~ .overlay{
+    display: block;
+    animation-name: fadeIn;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-in-out;
+}
+/*for en fin overgang fra usynelig til synelig*/
+@keyframes fadeIn{
+    from{opacity: 0;}
+    to{opacity: 1;}
+}
